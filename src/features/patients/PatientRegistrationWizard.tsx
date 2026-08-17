@@ -287,7 +287,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="예: Nguyen Van Minh"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500 font-semibold"
+                  className="field font-semibold"
                 />
               </div>
 
@@ -300,7 +300,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                   value={formData.localName}
                   onChange={(e) => setFormData({ ...formData, localName: e.target.value })}
                   placeholder="예: Nguyễn Văn Minh 또는 張志遠"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500"
+                  className="field"
                 />
               </div>
 
@@ -312,7 +312,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                   type="date"
                   value={formData.birthDate}
                   onChange={(e) => setFormData({ ...formData, birthDate: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500 font-mono"
+                  className="field font-mono"
                 />
               </div>
 
@@ -323,7 +323,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                 <select
                   value={formData.gender}
                   onChange={(e) => setFormData({ ...formData, gender: e.target.value as any })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500 font-medium"
+                  className="field font-medium"
                 >
                   <option value="M">남성 (Male)</option>
                   <option value="F">여성 (Female)</option>
@@ -340,7 +340,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                   value={formData.nationality}
                   onChange={(e) => setFormData({ ...formData, nationality: e.target.value })}
                   placeholder="예: 베트남 (Vietnam)"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500 font-medium"
+                  className="field font-medium"
                 />
               </div>
 
@@ -353,7 +353,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                   value={formData.countryOfResidence}
                   onChange={(e) => setFormData({ ...formData, countryOfResidence: e.target.value })}
                   placeholder="예: 베트남 (Vietnam)"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500 font-medium"
+                  className="field font-medium"
                 />
               </div>
 
@@ -369,7 +369,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                   placeholder="예: M12345678"
                   className="w-full px-3 py-2 bg-amber-50/40 border border-amber-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500 font-mono font-bold"
                 />
-                <span className="text-[10px] text-amber-700 block mt-1">
+                <span className="text-[11px] text-amber-700 block mt-1">
                   * 여권번호는 보안 볼트에 암호화 저장되며 목록 페이지에 직접 노출되지 않습니다.
                 </span>
               </div>
@@ -395,7 +395,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                 <select
                   value={formData.primaryLanguage}
                   onChange={(e) => setFormData({ ...formData, primaryLanguage: e.target.value as any })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500 font-bold"
+                  className="field font-bold"
                 >
                   <option value="Vietnamese">베트남어 (Vietnamese)</option>
                   <option value="English">영어 (English)</option>
@@ -418,7 +418,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                 <select
                   value={formData.preferredContactMethod}
                   onChange={(e) => setFormData({ ...formData, preferredContactMethod: e.target.value as any })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500 font-medium"
+                  className="field font-medium"
                 >
                   <option value="WhatsApp">WhatsApp (해외환자 권장)</option>
                   <option value="Email">이메일 (Email)</option>
@@ -435,7 +435,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="patient@example.com"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500"
+                  className="field"
                 />
               </div>
 
@@ -448,7 +448,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   placeholder="+84 90 123 4567"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500 font-mono"
+                  className="field font-mono"
                 />
               </div>
 
@@ -461,7 +461,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                   value={formData.whatsApp}
                   onChange={(e) => setFormData({ ...formData, whatsApp: e.target.value })}
                   placeholder="+84901234567"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500 font-mono"
+                  className="field font-mono"
                 />
               </div>
 
@@ -507,7 +507,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                 <select
                   value={formData.specialty}
                   onChange={(e) => setFormData({ ...formData, specialty: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500 font-bold"
+                  className="field font-bold"
                 >
                   <option value="Orthopedics (정형외과)">Orthopedics (정형외과)</option>
                   <option value="Oncology (종양내과 / 암의학)">Oncology (종양내과 / 암의학)</option>
@@ -526,7 +526,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                 <select
                   value={formData.diagnosisStatus}
                   onChange={(e) => setFormData({ ...formData, diagnosisStatus: e.target.value as any })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500 font-medium"
+                  className="field font-medium"
                 >
                   <option value="의증">의증 (의심 소견)</option>
                   <option value="진단완료">확정 진단 완료</option>
@@ -543,7 +543,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                   value={formData.symptomsOriginal}
                   onChange={(e) => setFormData({ ...formData, symptomsOriginal: e.target.value })}
                   placeholder="환자가 작성한 모국어 또는 영문 증상을 입력하세요..."
-                  className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500"
+                  className="field"
                 />
               </div>
 
@@ -556,7 +556,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                   value={formData.diagnosis}
                   onChange={(e) => setFormData({ ...formData, diagnosis: e.target.value })}
                   placeholder="예: ACL Tear suspicion"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500"
+                  className="field"
                 />
               </div>
 
@@ -569,7 +569,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                   value={formData.currentTreatment}
                   onChange={(e) => setFormData({ ...formData, currentTreatment: e.target.value })}
                   placeholder="예: 혈압약 및 진통제 복용 중"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500"
+                  className="field"
                 />
               </div>
 
@@ -582,7 +582,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                   value={formData.preferredTreatmentPeriod}
                   onChange={(e) => setFormData({ ...formData, preferredTreatmentPeriod: e.target.value })}
                   placeholder="예: 2026년 9월 중순"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500"
+                  className="field"
                 />
               </div>
 
@@ -594,7 +594,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                   type="text"
                   value={formData.preferredCountry}
                   onChange={(e) => setFormData({ ...formData, preferredCountry: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500"
+                  className="field"
                 />
               </div>
             </div>
@@ -631,12 +631,12 @@ export const PatientRegistrationWizard: React.FC = () => {
                     <FileText className="w-5 h-5 text-primary-500" />
                     <div>
                       <div className="text-xs font-bold text-slate-900">{doc.fileName}</div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-[11px] text-slate-400">
                         {doc.documentType} · {doc.fileSize}
                       </div>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                     암호화 준비완료
                   </span>
                 </div>
@@ -745,7 +745,7 @@ export const PatientRegistrationWizard: React.FC = () => {
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="font-bold text-xs text-slate-900">{coord.name}</span>
-                    <span className="text-[10px] text-primary-600 font-bold">배정 {coord.active}건</span>
+                    <span className="text-[11px] text-primary-600 font-bold">배정 {coord.active}건</span>
                   </div>
                   <div className="text-[11px] text-slate-500">지원 언어: {coord.lang}</div>
                 </div>

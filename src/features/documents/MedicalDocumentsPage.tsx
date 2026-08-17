@@ -17,6 +17,8 @@ import {
   Upload
 } from 'lucide-react';
 import { Button } from '../../components/common/Button';
+import { Modal } from '../../components/common/Modal';
+import { EmptyState } from '../../components/common/EmptyState';
 import { TranslationStatusBadge } from '../../components/common/Badge';
 
 export const MedicalDocumentsPage: React.FC = () => {
@@ -82,7 +84,7 @@ export const MedicalDocumentsPage: React.FC = () => {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="파일명 또는 Patient ID 검색..."
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="field pl-10"
             />
           </div>
 
@@ -90,7 +92,7 @@ export const MedicalDocumentsPage: React.FC = () => {
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
-              className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-primary-500"
+              className="field font-medium"
             >
               <option value="all">자료 구분 (전체)</option>
               <option value="진단서">진단서</option>
@@ -106,7 +108,7 @@ export const MedicalDocumentsPage: React.FC = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-primary-500"
+              className="field font-medium"
             >
               <option value="all">번역 상태 (전체)</option>
               <option value="REVIEWED">검수 완료 (REVIEWED)</option>
@@ -117,8 +119,16 @@ export const MedicalDocumentsPage: React.FC = () => {
         </div>
       </div>
 
+      {filtered.length === 0 && (
+        <EmptyState
+          icon={<FileText className="w-6 h-6" />}
+          title="조건에 맞는 의료자료가 없습니다"
+          description="검색어나 필터를 조정해 다시 시도해 보세요."
+        />
+      )}
+
       {/* Documents Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {filtered.map((doc) => (
           <div
             key={doc.id}
@@ -142,7 +152,7 @@ export const MedicalDocumentsPage: React.FC = () => {
               </div>
 
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1">
-                <div className="flex items-center justify-between text-[10px] text-slate-400">
+                <div className="flex items-center justify-between text-[11px] text-slate-400">
                   <span>환자 ID: <strong className="text-primary-600 font-mono">{doc.patientId}</strong></span>
                   <span>원문: {doc.originalLanguage}</span>
                 </div>
@@ -155,7 +165,7 @@ export const MedicalDocumentsPage: React.FC = () => {
             </div>
 
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span className="text-[10px] text-slate-400 font-mono">
+              <span className="text-[11px] text-slate-400 font-mono">
                 {doc.uploadedAt}
               </span>
               <div className="flex items-center gap-2">
@@ -181,39 +191,41 @@ export const MedicalDocumentsPage: React.FC = () => {
       </div>
 
       {/* Upload Modal */}
-      {showUploadModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="bg-white rounded-3xl p-6 max-w-lg w-full space-y-4">
-            <h3 className="text-lg font-bold text-slate-900">의료자료 신규 업로드</h3>
-
-            <div className="p-6 border-2 border-dashed border-slate-300 rounded-2xl text-center bg-slate-50">
-              <Upload className="w-8 h-8 text-primary-500 mx-auto mb-2" />
-              <div className="text-xs font-bold text-slate-800">
-                진단서, 검사결과지 PDF를 드래그하여 놓으세요
-              </div>
-              <p className="text-[11px] text-slate-400 mt-1">
-                KMS 암호화 저장소에 즉시 전송됩니다
-              </p>
-            </div>
-
-            <div className="flex justify-end gap-2 pt-2">
-              <Button variant="outline" size="sm" onClick={() => setShowUploadModal(false)}>
-                닫기
-              </Button>
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() => {
-                  setShowUploadModal(false);
-                  showToast('업로드 완료', '의료자료가 정상 등록되어 번역 큐에 등록되었습니다.', 'success');
-                }}
-              >
-                업로드 완료
-              </Button>
-            </div>
+      <Modal
+        isOpen={showUploadModal}
+        onClose={() => setShowUploadModal(false)}
+        title="의료자료 신규 업로드"
+        maxWidth="lg"
+        footer={
+          <>
+            <Button variant="outline" size="md" onClick={() => setShowUploadModal(false)}>
+              닫기
+            </Button>
+            <Button
+              variant="primary"
+              size="md"
+              onClick={() => {
+                setShowUploadModal(false);
+                showToast(
+                  '업로드 완료',
+                  '의료자료가 정상 등록되어 번역 큐에 등록되었습니다.',
+                  'success'
+                );
+              }}
+            >
+              업로드 완료
+            </Button>
+          </>
+        }
+      >
+        <div className="p-8 border-2 border-dashed border-slate-300 rounded-2xl text-center bg-slate-50">
+          <Upload className="w-8 h-8 text-primary-500 mx-auto mb-2" />
+          <div className="text-sm font-bold text-slate-800">
+            진단서, 검사결과지 PDF를 드래그하여 놓으세요
           </div>
+          <p className="text-[11px] text-slate-400 mt-1">KMS 암호화 저장소에 즉시 전송됩니다</p>
         </div>
-      )}
+      </Modal>
     </div>
   );
 };

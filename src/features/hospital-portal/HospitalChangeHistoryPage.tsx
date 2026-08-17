@@ -48,7 +48,7 @@ export const HospitalChangeHistoryPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
@@ -79,7 +79,7 @@ export const HospitalChangeHistoryPage: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-bold uppercase tracking-wider">
+              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500 font-bold uppercase tracking-wider">
                 <th className="py-3.5 px-4">요청 ID</th>
                 <th className="py-3.5 px-4">대상 항목</th>
                 <th className="py-3.5 px-4">이전 데이터 (Previous)</th>
@@ -143,7 +143,7 @@ export const HospitalChangeHistoryPage: React.FC = () => {
           <div className="space-y-4 text-xs">
             <div className="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200">
               <div>
-                <span className="text-[10px] text-slate-400 block font-semibold">대상 병원 / 항목</span>
+                <span className="text-[11px] text-slate-400 block font-semibold">대상 병원 / 항목</span>
                 <strong className="text-slate-900 text-sm">{selectedRequest.hospitalName} - {selectedRequest.fieldLabel}</strong>
               </div>
               <div>
@@ -154,7 +154,7 @@ export const HospitalChangeHistoryPage: React.FC = () => {
             {/* Side-by-Side Diff Box */}
             <div className="grid grid-cols-2 gap-3">
               <div className="p-3.5 rounded-xl border border-red-200 bg-red-50/50">
-                <span className="text-[10px] font-bold uppercase text-red-600 tracking-wider block mb-1">
+                <span className="text-[11px] font-bold uppercase text-red-600 tracking-wider block mb-1">
                   이전 데이터 (Previous Value)
                 </span>
                 <div className="font-mono text-xs text-red-950 font-semibold break-all bg-white p-2.5 rounded-lg border border-red-100">
@@ -163,7 +163,7 @@ export const HospitalChangeHistoryPage: React.FC = () => {
               </div>
 
               <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50">
-                <span className="text-[10px] font-bold uppercase text-emerald-600 tracking-wider block mb-1">
+                <span className="text-[11px] font-bold uppercase text-emerald-600 tracking-wider block mb-1">
                   요청된 변경값 (Requested New Value)
                 </span>
                 <div className="font-mono text-xs text-emerald-950 font-bold break-all bg-white p-2.5 rounded-lg border border-emerald-100">
@@ -182,7 +182,7 @@ export const HospitalChangeHistoryPage: React.FC = () => {
                   {selectedRequest.adminNote}
                 </p>
                 {selectedRequest.reviewedAt && (
-                  <span className="text-[10px] text-blue-600 block mt-1">
+                  <span className="text-[11px] text-blue-600 block mt-1">
                     심사 처리 시각: {selectedRequest.reviewedAt}
                   </span>
                 )}

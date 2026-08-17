@@ -16,7 +16,16 @@ import { TranslationCostUsagePage } from './features/translations/TranslationCos
 import { MedicalDocumentsPage } from './features/documents/MedicalDocumentsPage';
 import { HospitalSearchPage } from './features/hospitals/HospitalSearchPage';
 import { HospitalDetailPage } from './features/hospitals/HospitalDetailPage';
+import { HospitalWizardPage } from './features/hospital-portal/HospitalWizardPage';
+import { HospitalClaimPage } from './features/hospital-portal/HospitalClaimPage';
+import { HospitalDashboardPage } from './features/hospital-portal/HospitalDashboardPage';
+import { HospitalProfileManagePage } from './features/hospital-portal/HospitalProfileManagePage';
+import { HospitalChangeHistoryPage } from './features/hospital-portal/HospitalChangeHistoryPage';
 import { BusinessSignUpPage } from './features/auth/BusinessSignUpPage';
+import { MemberTypeSelectPage } from './features/auth/MemberTypeSelectPage';
+import { BusinessDashboardPage } from './features/business-portal/BusinessDashboardPage';
+import { DatasetPage } from './features/business-portal/DatasetPage';
+import { DataQualityPage } from './features/data-quality/DataQualityPage';
 import { SecurityPage } from './features/security/SecurityPage';
 import { PricingPage } from './features/pricing/PricingPage';
 import { ApiPage } from './features/api-hub/ApiPage';
@@ -49,8 +58,27 @@ export const App: React.FC = () => {
         return <HospitalSearchPage />;
       case 'hospital-detail':
         return <HospitalDetailPage />;
+      case 'hospital-wizard':
+      case 'hospital-signup':
+        return <HospitalWizardPage />;
+      case 'hospital-claim':
+        return <HospitalClaimPage />;
+      case 'hospital-dashboard':
+        return <HospitalDashboardPage />;
+      case 'hospital-profile':
+        return <HospitalProfileManagePage />;
+      case 'hospital-change-history':
+        return <HospitalChangeHistoryPage />;
       case 'business-signup':
         return <BusinessSignUpPage />;
+      case 'member-type':
+        return <MemberTypeSelectPage />;
+      case 'business-dashboard':
+        return <BusinessDashboardPage />;
+      case 'datasets':
+        return <DatasetPage />;
+      case 'data-quality':
+        return <DataQualityPage />;
       case 'security':
         return <SecurityPage />;
       case 'pricing':
@@ -66,14 +94,26 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F8FC] text-slate-900 selection:bg-primary-100 selection:text-primary-900 font-sans">
-      {/* Top Demo Role Switcher */}
-      <RoleSwitchBar />
+      {/* Skip link — first stop for keyboard/screen-reader users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-primary-600 focus:text-white focus:text-sm focus:font-semibold focus:shadow-modal"
+      >
+        본문 바로가기
+      </a>
 
-      {/* Main Header Navigation */}
-      <Header />
+      {/*
+        Demo role switcher + primary nav stick together as one block.
+        Keeping them in a single sticky container means the header no longer
+        depends on a hardcoded offset that breaks when the bar wraps.
+      */}
+      <div className="sticky top-0 z-50">
+        <RoleSwitchBar />
+        <Header />
+      </div>
 
       {/* Main Content Area */}
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {renderPage()}
       </main>
 

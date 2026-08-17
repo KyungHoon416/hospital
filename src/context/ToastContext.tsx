@@ -37,18 +37,22 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     <ToastContext.Provider value={{ showToast }}>
       {children}
       {/* Toast Overlay Container */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md w-full px-4 pointer-events-none">
+      <div
+        role="status"
+        aria-live="polite"
+        className="fixed bottom-5 right-5 left-5 sm:left-auto z-[70] flex flex-col items-end gap-2.5 pointer-events-none"
+      >
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-start gap-3 p-4 rounded-xl border shadow-modal transition-all transform animate-in slide-in-from-bottom-2 duration-200 bg-white ${
+            className={`pointer-events-auto w-full sm:max-w-sm flex items-start gap-3 p-4 rounded-2xl border-l-4 border border-slate-200 shadow-modal bg-white animate-slide-in-right ${
               toast.type === 'success'
-                ? 'border-emerald-200 text-emerald-950'
+                ? 'border-l-emerald-500'
                 : toast.type === 'error'
-                ? 'border-red-200 text-red-950'
+                ? 'border-l-red-500'
                 : toast.type === 'warning'
-                ? 'border-amber-200 text-amber-950'
-                : 'border-blue-200 text-blue-950'
+                ? 'border-l-amber-500'
+                : 'border-l-primary-500'
             }`}
           >
             <div className="mt-0.5 flex-shrink-0">
@@ -57,13 +61,18 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               {toast.type === 'warning' && <AlertCircle className="w-5 h-5 text-amber-600" />}
               {toast.type === 'info' && <Info className="w-5 h-5 text-primary-500" />}
             </div>
-            <div className="flex-1">
-              <h4 className="text-sm font-bold leading-tight">{toast.title}</h4>
-              {toast.message && <p className="text-xs text-slate-600 mt-1">{toast.message}</p>}
+            <div className="flex-1 min-w-0">
+              <h4 className="text-sm font-bold leading-tight text-slate-900">{toast.title}</h4>
+              {toast.message && (
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed break-words">
+                  {toast.message}
+                </p>
+              )}
             </div>
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-slate-400 hover:text-slate-600 p-1 rounded transition-colors"
+              aria-label="알림 닫기"
+              className="flex-shrink-0 -mr-1 -mt-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 p-1 rounded-lg transition-colors"
             >
               <X className="w-4 h-4" />
             </button>

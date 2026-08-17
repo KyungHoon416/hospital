@@ -122,7 +122,7 @@ export const DatasetPage: React.FC = () => {
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold font-mono text-primary-600 bg-primary-50 px-1.5 py-0.5 rounded">
+                    <span className="text-[11px] font-bold font-mono text-primary-600 bg-primary-50 px-1.5 py-0.5 rounded">
                       {ds.id}
                     </span>
                     <span className="text-xs font-bold text-slate-700">
@@ -217,7 +217,7 @@ export const DatasetPage: React.FC = () => {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-bold uppercase tracking-wider">
+                      <tr className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500 font-bold uppercase tracking-wider">
                         <th className="py-3 px-4">병원명</th>
                         <th className="py-3 px-4">국가 / 도시</th>
                         <th className="py-3 px-4">유형</th>
@@ -237,7 +237,7 @@ export const DatasetPage: React.FC = () => {
                             >
                               {h.name}
                             </div>
-                            <div className="text-[10px] text-slate-400">{h.englishName}</div>
+                            <div className="text-[11px] text-slate-400">{h.englishName}</div>
                           </td>
                           <td className="py-3.5 px-4 text-slate-700">
                             {h.country}, {h.city}

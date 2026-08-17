@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Button } from '../../components/common/Button';
 import { TranslationStatusBadge } from '../../components/common/Badge';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const TranslationHistoryPage: React.FC = () => {
   const { navigate } = useAuth();
@@ -82,13 +83,17 @@ export const TranslationHistoryPage: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 shadow-card p-5 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="relative sm:col-span-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <label htmlFor="translation-search" className="sr-only">
+              번역 이력 검색
+            </label>
             <input
-              type="text"
+              id="translation-search"
+              type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="번역 원문, 번역본, 환자 ID 검색..."
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="field pl-10"
             />
           </div>
 
@@ -96,7 +101,7 @@ export const TranslationHistoryPage: React.FC = () => {
             <select
               value={langFilter}
               onChange={(e) => setLangFilter(e.target.value)}
-              className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-primary-500"
+              className="field font-medium"
             >
               <option value="all">출발 언어 (전체)</option>
               <option value="Vietnamese">베트남어 (Vietnamese)</option>
@@ -112,23 +117,78 @@ export const TranslationHistoryPage: React.FC = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-primary-500"
+              className="field font-medium"
             >
               <option value="all">검수 상태 (전체)</option>
-              <option value="REVIEWED">전문가 검수 완료 (REVIEWED)</option>
-              <option value="REVIEW_REQUIRED">검수 필요 (REVIEW_REQUIRED)</option>
-              <option value="AUTO_TRANSLATED">자동번역 완료 (AUTO_TRANSLATED)</option>
+              <option value="REVIEWED">전문가 검수 완료</option>
+              <option value="REVIEW_REQUIRED">검수 필요</option>
+              <option value="AUTO_TRANSLATED">자동번역 완료</option>
             </select>
           </div>
         </div>
       </div>
 
-      {/* Translations Table */}
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-card overflow-hidden">
+      {/* Mobile: card list */}
+      <div className="lg:hidden space-y-3">
+        {filtered.length === 0 && (
+          <EmptyState
+            icon={<Globe2 className="w-6 h-6" />}
+            title="조건에 맞는 번역 이력이 없습니다"
+            description="검색어나 필터를 조정해 다시 시도해 보세요."
+          />
+        )}
+        {filtered.map((tr) => (
+          <div
+            key={tr.id}
+            className="bg-white rounded-2xl border border-slate-200 shadow-card p-4 space-y-3"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <div className="font-mono font-bold text-slate-900 text-xs truncate">{tr.id}</div>
+                <div className="text-[11px] text-slate-400 font-mono mt-0.5">{tr.translatedAt}</div>
+              </div>
+              <TranslationStatusBadge status={tr.status} />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-[11px]">
+              <button
+                onClick={() => navigate('patient-detail', tr.patientId)}
+                className="font-mono text-primary-600 font-bold hover:underline"
+              >
+                {tr.patientId}
+              </button>
+              <span className="text-slate-300">·</span>
+              <span className="font-semibold text-slate-700">{tr.contentType}</span>
+              <span className="text-slate-300">·</span>
+              <span className="font-mono text-slate-500">
+                {tr.originalLanguage} → {tr.targetLanguage}
+              </span>
+            </div>
+
+            <div className="pt-2 border-t border-slate-100 space-y-2 text-[11px]">
+              <div>
+                <span className="text-slate-400 font-semibold block">원문</span>
+                <p className="text-slate-600 line-clamp-2">{tr.originalText}</p>
+              </div>
+              <div>
+                <span className="text-slate-400 font-semibold block">번역 결과</span>
+                <p className="text-slate-900 font-semibold line-clamp-2">{tr.translatedText}</p>
+              </div>
+            </div>
+
+            <div className="text-[11px] text-slate-400 pt-1">
+              {tr.reviewedBy || '미검수 (자동번역)'} · v{tr.version}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop: full data table */}
+      <div className="hidden lg:block bg-white rounded-3xl border border-slate-200 shadow-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-bold uppercase tracking-wider">
+              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500 font-bold uppercase tracking-wider">
                 <th className="py-3.5 px-4">일시 / Record ID</th>
                 <th className="py-3.5 px-4">Patient Code</th>
                 <th className="py-3.5 px-4">항목 구분</th>
@@ -178,7 +238,7 @@ export const TranslationHistoryPage: React.FC = () => {
 
                   <td className="py-3.5 px-4 text-[11px] text-slate-600">
                     <div>{tr.reviewedBy || '미검수 (자동번역)'}</div>
-                    <span className="text-[10px] text-slate-400 font-mono">v{tr.version}</span>
+                    <span className="text-[11px] text-slate-400 font-mono">v{tr.version}</span>
                   </td>
                 </tr>
               ))}

@@ -277,7 +277,7 @@ export const HospitalWizardPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10 space-y-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Wizard Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
@@ -821,7 +821,7 @@ export const HospitalWizardPage: React.FC = () => {
                       <FileText className="w-5 h-5 text-primary-500" />
                       <div>
                         <div className="text-xs font-bold text-slate-900">{doc.name}</div>
-                        <div className="text-[10px] text-slate-500">
+                        <div className="text-[11px] text-slate-500">
                           {doc.fileName} • {doc.fileSize} • {doc.uploadedAt}
                         </div>
                       </div>
@@ -943,7 +943,7 @@ export const HospitalWizardPage: React.FC = () => {
                   placeholder="hospital.manager@snuh.org"
                   className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500 font-medium"
                 />
-                <span className="text-[10px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-slate-400 mt-1 block">
                   * 병원 공식 도메인의 업무용 이메일 권장
                 </span>
               </div>

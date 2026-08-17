@@ -149,7 +149,7 @@ export const TranslationCostUsagePage: React.FC = () => {
                 onChange={(e) => setCostPerMillion(parseFloat(e.target.value) || 20)}
                 className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-500 font-mono font-bold"
               />
-              <span className="text-[10px] text-slate-400 block mt-1">
+              <span className="text-[11px] text-slate-400 block mt-1">
                 * Google Cloud Translation Advanced 표준 단가는 $20 / 100만 자입니다.
               </span>
             </div>

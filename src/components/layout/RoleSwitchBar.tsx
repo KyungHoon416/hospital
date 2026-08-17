@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { UserRole } from '../../types';
-import { Building2, Building, ShieldCheck, UserCheck, RefreshCw, Users, Globe2 } from 'lucide-react';
+import { Building, ShieldCheck, RefreshCw, Users, Globe2 } from 'lucide-react';
 import { storage } from '../../services/storage';
 import { useToast } from '../../context/ToastContext';
 
@@ -17,84 +17,98 @@ export const RoleSwitchBar: React.FC = () => {
     }
   };
 
-  const roles: { key: UserRole; label: string; icon: React.ReactNode; badge: string; desc: string }[] = [
+  const roles: {
+    key: UserRole;
+    label: string;
+    shortLabel: string;
+    icon: React.ReactNode;
+    desc: string;
+  }[] = [
     {
       key: 'agency_member',
-      label: '유치사업자 / 코디네이터 (GMCA Korea)',
-      icon: <Users className="w-4 h-4" />,
-      badge: 'CRM Console',
+      label: '유치사업자 / 코디네이터',
+      shortLabel: '유치사업자',
+      icon: <Users className="w-3.5 h-3.5" />,
       desc: '외국인 환자 등록, AI 자동번역 검수, 의료자료 관리, 후보 병원 검토',
     },
     {
       key: 'hospital_member',
-      label: '의료기관 회원 (서울대병원)',
-      icon: <Building className="w-4 h-4" />,
-      badge: 'Hospital Portal',
+      label: '의료기관 회원',
+      shortLabel: '의료기관',
+      icon: <Building className="w-3.5 h-3.5" />,
       desc: '병원 프로필 관리, 국제진료 인프라, 접수된 케이스 검토',
     },
     {
       key: 'admin',
-      label: '통합 관리자 (Admin)',
-      icon: <ShieldCheck className="w-4 h-4" />,
-      badge: 'Admin System',
+      label: '통합 관리자',
+      shortLabel: '관리자',
+      icon: <ShieldCheck className="w-3.5 h-3.5" />,
       desc: '사업자/병원 인증 심사, 번역 사용량 관리, 감사 로그',
     },
     {
       key: 'guest',
-      label: '일반 방문자 (Public SaaS)',
-      icon: <Globe2 className="w-4 h-4" />,
-      badge: 'Public',
+      label: '일반 방문자',
+      shortLabel: '방문자',
+      icon: <Globe2 className="w-3.5 h-3.5" />,
       desc: '서비스 소개 랜딩 페이지, 병원 DB 공개 검색',
     },
   ];
 
   return (
-    <div className="bg-slate-900 text-white text-xs py-2 px-4 border-b border-slate-800 sticky top-0 z-50 shadow-md">
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 font-bold px-2 py-0.5 rounded bg-primary-500/20 text-primary-300 border border-primary-500/30">
-            <span className="w-2 h-2 rounded-full bg-primary-400 animate-pulse" />
+    <div className="bg-slate-900 text-white text-xs border-b border-slate-800">
+      <div className="max-w-7xl mx-auto h-11 px-4 sm:px-6 lg:px-8 flex items-center gap-4">
+        {/* Demo mode label — collapses to just the dot indicator on small screens */}
+        <div className="hidden sm:flex items-center gap-2 flex-shrink-0">
+          <span className="inline-flex items-center gap-1.5 font-bold text-primary-300">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary-400 animate-pulse" />
             데모 역할 전환
           </span>
-          <span className="text-slate-400 hidden lg:inline">
-            플랫폼 권한 및 업무 관점을 1클릭으로 전환하여 테스트할 수 있습니다:
+          <span className="text-slate-500 hidden 2xl:inline">
+            권한별 화면을 1클릭으로 전환합니다
           </span>
         </div>
 
-        {/* Role Toggle Buttons */}
-        <div className="flex items-center gap-1.5 flex-wrap">
+        {/* Role segmented control — scrolls horizontally instead of wrapping */}
+        <div
+          role="tablist"
+          aria-label="데모 역할 전환"
+          className="flex items-center gap-1 p-0.5 rounded-lg bg-slate-800/80 overflow-x-auto no-scrollbar flex-1 sm:flex-none sm:ml-auto"
+        >
           {roles.map((r) => {
             const isActive = role === r.key;
             return (
               <button
                 key={r.key}
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => {
                   setRole(r.key);
                   showToast('역할 전환', `[${r.label}] 모드로 전환되었습니다.`, 'info');
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'bg-primary-500 text-white shadow-sm ring-2 ring-primary-300/40 font-bold'
-                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white'
+                    ? 'bg-primary-500 text-white font-bold shadow-xs'
+                    : 'text-slate-400 hover:text-white hover:bg-slate-700/70 font-medium'
                 }`}
                 title={r.desc}
               >
                 {r.icon}
-                <span>{r.label}</span>
+                <span className="lg:hidden">{r.shortLabel}</span>
+                <span className="hidden lg:inline">{r.label}</span>
               </button>
             );
           })}
-
-          {/* Reset Demo Data Button */}
-          <button
-            onClick={handleResetData}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-amber-300 hover:bg-slate-700 transition-colors ml-2 cursor-pointer"
-            title="테스트 데이터 초기화"
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">데이터 리셋</span>
-          </button>
         </div>
+
+        {/* Reset Demo Data */}
+        <button
+          onClick={handleResetData}
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] font-medium text-slate-400 hover:text-amber-300 hover:bg-slate-800 transition-colors flex-shrink-0"
+          title="테스트 데이터 초기화"
+        >
+          <RefreshCw className="w-3.5 h-3.5" />
+          <span className="hidden md:inline">데이터 리셋</span>
+        </button>
       </div>
     </div>
   );

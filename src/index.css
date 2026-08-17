@@ -6,30 +6,99 @@
   html {
     scroll-behavior: smooth;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    /* Sticky header stack height — anchors in-page jumps below the header */
+    scroll-padding-top: 7.5rem;
   }
-  
+
   body {
-    @apply bg-[#F6F8FC] text-slate-900 font-sans;
+    @apply bg-[#F6F8FC] text-slate-900 font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Every enabled control gets a pointer cursor without per-element classes */
+  button:not(:disabled),
+  [role='button']:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Single, consistent keyboard focus treatment across the whole app.
+     Pointer clicks no longer leave a ring behind (focus-visible only). */
+  :where(button, a, input, select, textarea, [tabindex]):focus {
+    outline: none;
+  }
+
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid theme('colors.primary.500');
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Numeric data (KPIs, tables) stays column-aligned */
+  th,
+  td {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Shared surface treatments so cards stay consistent page to page */
+  .card {
+    @apply bg-white rounded-2xl border border-slate-200 shadow-card;
+  }
+
+  .card-interactive {
+    @apply card transition-all duration-200 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  .field {
+    @apply w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900
+      placeholder:text-slate-400 transition-colors
+      hover:border-slate-400
+      focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10;
+  }
+
+  /* Table header that stays put while long result lists scroll */
+  .table-head-sticky {
+    @apply sticky top-0 z-10 bg-slate-50/95 backdrop-blur-sm;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
 /* Custom scrollbar for data tables and sidebars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f4f9;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
-  border-radius: 3px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+  background-clip: content-box;
 }
 
 /* Custom styles for badges and cards */
@@ -47,4 +116,19 @@
 
 .badge-rejected {
   @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200;
+}
+
+/* Respect the OS "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

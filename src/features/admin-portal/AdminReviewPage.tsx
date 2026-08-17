@@ -24,6 +24,8 @@ import {
 import { Button } from '../../components/common/Button';
 import { StatusBadge, ScoreGauge } from '../../components/common/Badge';
 import { Modal } from '../../components/common/Modal';
+import { Tabs } from '../../components/common/Tabs';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const AdminReviewPage: React.FC = () => {
   const { refreshData } = useAuth();
@@ -127,60 +129,27 @@ export const AdminReviewPage: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-slate-200 gap-2 overflow-x-auto text-xs font-bold">
-        <button
-          onClick={() => setActiveTab('changes')}
-          className={`pb-3 px-4 border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
-            activeTab === 'changes'
-              ? 'border-primary-500 text-primary-600 font-extrabold'
-              : 'border-transparent text-slate-500 hover:text-slate-900'
-          }`}
-        >
-          <span>데이터 변경 요청 심사 (Change Requests)</span>
-          <span className="px-2 py-0.5 rounded-full bg-primary-100 text-primary-800 text-[10px]">
-            {changeRequests.length}
-          </span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('claims')}
-          className={`pb-3 px-4 border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
-            activeTab === 'claims'
-              ? 'border-primary-500 text-primary-600 font-extrabold'
-              : 'border-transparent text-slate-500 hover:text-slate-900'
-          }`}
-        >
-          <span>병원 소유권 Claim 심사</span>
-          <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]">
-            {claimRequests.length}
-          </span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('registrations')}
-          className={`pb-3 px-4 border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
-            activeTab === 'registrations'
-              ? 'border-primary-500 text-primary-600 font-extrabold'
-              : 'border-transparent text-slate-500 hover:text-slate-900'
-          }`}
-        >
-          <span>신규 병원 등록 심사</span>
-          <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px]">
-            {pendingRegistrations.length}
-          </span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('logs')}
-          className={`pb-3 px-4 border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
-            activeTab === 'logs'
-              ? 'border-primary-500 text-primary-600 font-extrabold'
-              : 'border-transparent text-slate-500 hover:text-slate-900'
-          }`}
-        >
-          <span>심사 감사 로그 (Audit Trail)</span>
-        </button>
-      </div>
+      <Tabs
+        variant="plain"
+        value={activeTab}
+        onChange={(key) => setActiveTab(key as typeof activeTab)}
+        items={[
+          { key: 'changes', label: '데이터 변경 요청 심사', count: changeRequests.length },
+          {
+            key: 'claims',
+            label: '병원 소유권 Claim 심사',
+            count: claimRequests.length,
+            countTone: 'amber',
+          },
+          {
+            key: 'registrations',
+            label: '신규 병원 등록 심사',
+            count: pendingRegistrations.length,
+            countTone: 'blue',
+          },
+          { key: 'logs', label: '심사 감사 로그' },
+        ]}
+      />
 
       {/* TAB 1: Change Requests with Side-by-Side Comparison */}
       {activeTab === 'changes' && (
@@ -190,6 +159,14 @@ export const AdminReviewPage: React.FC = () => {
             <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider px-1">
               변경 심사 대기열 ({changeRequests.length}건)
             </h3>
+
+            {changeRequests.length === 0 && (
+              <EmptyState
+                icon={<FileCheck2 className="w-6 h-6" />}
+                title="대기 중인 변경 요청이 없습니다"
+                description="병원 담당자가 프로필 수정을 요청하면 이곳에 심사 대기열로 표시됩니다."
+              />
+            )}
 
             <div className="space-y-2">
               {changeRequests.map((req) => {
@@ -205,10 +182,10 @@ export const AdminReviewPage: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[10px] font-mono font-bold text-slate-500">
+                      <span className="text-[11px] font-mono font-bold text-slate-500">
                         {req.id}
                       </span>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
                         req.status === 'Approved'
                           ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                           : req.status === 'Rejected'
@@ -221,7 +198,7 @@ export const AdminReviewPage: React.FC = () => {
 
                     <h4 className="text-sm font-bold text-slate-900">{req.hospitalName}</h4>
                     <p className="text-xs text-primary-600 font-medium mt-0.5">항목: {req.fieldLabel}</p>
-                    <span className="text-[10px] text-slate-400 block mt-2">요청: {req.requestedAt}</span>
+                    <span className="text-[11px] text-slate-400 block mt-2">요청: {req.requestedAt}</span>
                   </div>
                 );
               })}
@@ -267,7 +244,7 @@ export const AdminReviewPage: React.FC = () => {
                       <div className="p-3 bg-white rounded-lg border border-slate-200 font-mono text-xs text-slate-800 break-all font-semibold">
                         {activeChange.oldValue}
                       </div>
-                      <span className="text-[10px] text-slate-400 block">
+                      <span className="text-[11px] text-slate-400 block">
                         출처: 정부 공공 고시 DB
                       </span>
                     </div>
@@ -280,7 +257,7 @@ export const AdminReviewPage: React.FC = () => {
                       <div className="p-3 bg-white rounded-lg border border-primary-300 font-mono text-xs text-primary-900 font-extrabold break-all">
                         {activeChange.newValue}
                       </div>
-                      <span className="text-[10px] text-emerald-700 font-semibold block flex items-center gap-1">
+                      <span className="text-[11px] text-emerald-700 font-semibold block flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" /> 증빙 서류 원본 대조 일치
                       </span>
                     </div>
@@ -363,7 +340,7 @@ export const AdminReviewPage: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-bold uppercase tracking-wider">
+                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500 font-bold uppercase tracking-wider">
                   <th className="py-3.5 px-4">Claim ID</th>
                   <th className="py-3.5 px-4">대상 병원</th>
                   <th className="py-3.5 px-4">신청 담당자 / 부서</th>
@@ -379,11 +356,11 @@ export const AdminReviewPage: React.FC = () => {
                     <td className="py-3.5 px-4 font-mono font-bold text-slate-700">{claim.id}</td>
                     <td className="py-3.5 px-4">
                       <div className="font-bold text-slate-900">{claim.hospitalName}</div>
-                      <div className="text-[10px] text-slate-400">{claim.country}, {claim.city}</div>
+                      <div className="text-[11px] text-slate-400">{claim.country}, {claim.city}</div>
                     </td>
                     <td className="py-3.5 px-4">
                       <div className="font-bold text-slate-800">{claim.managerName}</div>
-                      <div className="text-[10px] text-slate-500">{claim.managerDepartment} / {claim.managerPosition}</div>
+                      <div className="text-[11px] text-slate-500">{claim.managerDepartment} / {claim.managerPosition}</div>
                     </td>
                     <td className="py-3.5 px-4 font-mono text-slate-700">{claim.businessEmail}</td>
                     <td className="py-3.5 px-4">
@@ -430,6 +407,15 @@ export const AdminReviewPage: React.FC = () => {
               </tbody>
             </table>
           </div>
+
+          {claimRequests.length === 0 && (
+            <EmptyState
+              variant="bare"
+              icon={<UserCheck className="w-6 h-6" />}
+              title="심사 대기 중인 소유권 Claim이 없습니다"
+              description="병원 담당자가 프로필 소유권 인증을 신청하면 이곳에 표시됩니다."
+            />
+          )}
         </div>
       )}
 
@@ -448,7 +434,7 @@ export const AdminReviewPage: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-bold uppercase tracking-wider">
+                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500 font-bold uppercase tracking-wider">
                   <th className="py-3.5 px-4">병원 ID</th>
                   <th className="py-3.5 px-4">병원명</th>
                   <th className="py-3.5 px-4">국가/도시</th>
@@ -464,7 +450,7 @@ export const AdminReviewPage: React.FC = () => {
                     <td className="py-3.5 px-4 font-mono font-bold text-slate-700">{h.id}</td>
                     <td className="py-3.5 px-4">
                       <div className="font-bold text-slate-900">{h.name}</div>
-                      <div className="text-[10px] text-slate-400">{h.englishName}</div>
+                      <div className="text-[11px] text-slate-400">{h.englishName}</div>
                     </td>
                     <td className="py-3.5 px-4 text-slate-700">{h.country}, {h.city}</td>
                     <td className="py-3.5 px-4 text-slate-700">{h.hospitalType} / {h.beds} 병상</td>
@@ -489,6 +475,15 @@ export const AdminReviewPage: React.FC = () => {
               </tbody>
             </table>
           </div>
+
+          {pendingRegistrations.length === 0 && (
+            <EmptyState
+              variant="bare"
+              icon={<Building className="w-6 h-6" />}
+              title="심사 대기 중인 신규 등록 병원이 없습니다"
+              description="신규 병원이 등록 신청을 제출하면 이곳에 심사 대기열로 표시됩니다."
+            />
+          )}
         </div>
       )}
 
@@ -507,7 +502,7 @@ export const AdminReviewPage: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-bold uppercase tracking-wider">
+                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500 font-bold uppercase tracking-wider">
                   <th className="py-3.5 px-4">로그 ID</th>
                   <th className="py-3.5 px-4">일시 (UTC/KST)</th>
                   <th className="py-3.5 px-4">심사역</th>
@@ -524,7 +519,7 @@ export const AdminReviewPage: React.FC = () => {
                     <td className="py-3.5 px-4 text-slate-700">{log.timestamp}</td>
                     <td className="py-3.5 px-4 font-sans font-bold text-slate-900">{log.adminName}</td>
                     <td className="py-3.5 px-4">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800">
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800">
                         {log.action}
                       </span>
                     </td>

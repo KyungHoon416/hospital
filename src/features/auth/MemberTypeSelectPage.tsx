@@ -15,7 +15,7 @@ export const MemberTypeSelectPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-16">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="text-center space-y-3 mb-12">
         <span className="text-xs font-bold text-primary-600 uppercase tracking-wider">
           Step 1 · Member Type

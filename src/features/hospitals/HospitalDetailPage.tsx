@@ -24,6 +24,8 @@ import {
 } from 'lucide-react';
 import { Button } from '../../components/common/Button';
 import { StatusBadge, ScoreGauge, SourceTierBadge } from '../../components/common/Badge';
+import { Tabs } from '../../components/common/Tabs';
+import { Modal } from '../../components/common/Modal';
 
 export const HospitalDetailPage: React.FC = () => {
   const { selectedHospitalId, navigate } = useAuth();
@@ -109,7 +111,7 @@ export const HospitalDetailPage: React.FC = () => {
 
           <div className="flex items-center gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
             <div>
-              <div className="text-[10px] font-bold text-slate-400 uppercase">데이터 검증 신뢰도</div>
+              <div className="text-[11px] font-bold text-slate-400 uppercase">데이터 검증 신뢰도</div>
               <div className="text-xs font-bold text-slate-700">6개 정부/공인 소스 대조 완료</div>
             </div>
             <ScoreGauge score={hospital.verificationScore} size="md" />
@@ -142,28 +144,19 @@ export const HospitalDetailPage: React.FC = () => {
       </div>
 
       {/* TABS */}
-      <div className="border-b border-slate-200 flex flex-wrap gap-1">
-        {[
-          { key: 'overview', label: '개요 (Overview)' },
+      <Tabs
+        variant="plain"
+        value={activeTab}
+        onChange={(key) => setActiveTab(key as typeof activeTab)}
+        items={[
+          { key: 'overview', label: '개요' },
           { key: 'services', label: '진료과목 & 인프라' },
           { key: 'international', label: '국제진료 지원체계' },
           { key: 'languages', label: '지원 언어' },
           { key: 'certifications', label: '정부 인허가 및 인증' },
           { key: 'quality', label: '데이터 품질 검증' },
-        ].map((tab) => (
-          <button
-            key={tab.key}
-            onClick={() => setActiveTab(tab.key as any)}
-            className={`px-4 py-3 text-xs font-bold transition-all border-b-2 cursor-pointer ${
-              activeTab === tab.key
-                ? 'border-primary-500 text-primary-600 bg-primary-50/50 rounded-t-xl'
-                : 'border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-50'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+        ]}
+      />
 
       {/* Tab Content */}
       <div className="bg-white rounded-3xl border border-slate-200 shadow-card p-6 sm:p-8 space-y-6">
@@ -264,39 +257,39 @@ export const HospitalDetailPage: React.FC = () => {
       </div>
 
       {/* Modal: Map to Patient Case */}
-      {showCandidateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="bg-white rounded-3xl p-6 max-w-lg w-full space-y-4">
-            <h3 className="text-base font-bold text-slate-900">
-              후보 의료기관으로 등록할 환자 Case 선택
-            </h3>
-
-            <div className="space-y-2 max-h-60 overflow-y-auto">
-              {patients.map((p) => (
-                <div
-                  key={p.id}
-                  onClick={() => handleMapToPatient(p.id)}
-                  className="p-3.5 rounded-xl border border-slate-200 hover:bg-primary-50 hover:border-primary-300 transition-all cursor-pointer flex items-center justify-between text-xs"
-                >
-                  <div>
-                    <strong className="text-slate-900 font-bold block">{p.name} ({p.patientCode})</strong>
-                    <span className="text-slate-500 text-[11px]">{p.nationality} · {p.primaryLanguage}</span>
-                  </div>
-                  <Button variant="primary" size="sm">
-                    선택
-                  </Button>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex justify-end pt-2">
-              <Button variant="outline" size="sm" onClick={() => setShowCandidateModal(false)}>
-                닫기
-              </Button>
-            </div>
-          </div>
+      <Modal
+        isOpen={showCandidateModal}
+        onClose={() => setShowCandidateModal(false)}
+        title="후보 의료기관으로 등록할 환자 Case 선택"
+        maxWidth="lg"
+        footer={
+          <Button variant="outline" size="md" onClick={() => setShowCandidateModal(false)}>
+            닫기
+          </Button>
+        }
+      >
+        <div className="space-y-2">
+          {patients.map((p) => (
+            <button
+              key={p.id}
+              onClick={() => handleMapToPatient(p.id)}
+              className="w-full p-3.5 rounded-xl border border-slate-200 hover:bg-primary-50 hover:border-primary-300 transition-colors flex items-center justify-between gap-3 text-xs text-left"
+            >
+              <div className="min-w-0">
+                <strong className="text-slate-900 font-bold block truncate">
+                  {p.name} ({p.patientCode})
+                </strong>
+                <span className="text-slate-500 text-[11px]">
+                  {p.nationality} · {p.primaryLanguage}
+                </span>
+              </div>
+              <span className="flex-shrink-0 px-3 h-8 inline-flex items-center rounded-xl bg-primary-500 text-white font-semibold">
+                선택
+              </span>
+            </button>
+          ))}
         </div>
-      )}
+      </Modal>
     </div>
   );
 };

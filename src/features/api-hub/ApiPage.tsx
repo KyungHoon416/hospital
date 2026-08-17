@@ -115,7 +115,7 @@ export const ApiPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-12 space-y-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-bold border border-primary-200">
@@ -167,7 +167,7 @@ export const ApiPage: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
         <div className="p-6 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-primary-600 bg-primary-50 px-2 py-0.5 rounded border border-primary-200 mr-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-primary-600 bg-primary-50 px-2 py-0.5 rounded border border-primary-200 mr-2">
               GET
             </span>
             <span className="font-mono text-sm font-bold text-slate-900">
@@ -231,7 +231,7 @@ export const ApiPage: React.FC = () => {
                   <button
                     key={lang}
                     onClick={() => setSelectedLanguage(lang)}
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded cursor-pointer ${
+                    className={`text-[11px] font-bold px-2 py-0.5 rounded cursor-pointer ${
                       selectedLanguage === lang
                         ? 'bg-primary-500 text-white'
                         : 'text-slate-400 hover:text-white'
@@ -274,7 +274,7 @@ print(response.json())`}
           <div className="space-y-3">
             <div className="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2">
               <span className="text-[11px] font-bold uppercase text-slate-300">Live JSON Response</span>
-              <span className="text-[10px] text-emerald-400 font-bold">200 OK</span>
+              <span className="text-[11px] text-emerald-400 font-bold">200 OK</span>
             </div>
 
             <pre className="text-emerald-400 text-[11px] leading-relaxed overflow-x-auto p-2 bg-slate-900 rounded-xl max-h-[300px]">

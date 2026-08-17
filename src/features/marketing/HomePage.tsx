@@ -94,21 +94,21 @@ export const HomePage: React.FC = () => {
                     <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
                     <span>외국인 환자 케이스 실시간 현황</span>
                   </div>
-                  <span className="text-[10px] text-slate-400 font-mono">LIVE PREVIEW</span>
+                  <span className="text-[11px] text-slate-400 font-mono">LIVE PREVIEW</span>
                 </div>
 
                 {/* Mini Metric Bars */}
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                    <span className="text-[10px] text-slate-400 block font-bold">전체 등록 환자</span>
+                    <span className="text-[11px] text-slate-400 block font-bold">전체 등록 환자</span>
                     <strong className="text-lg font-black text-slate-900">1,284</strong>
                   </div>
                   <div className="p-3 rounded-xl bg-amber-50/60 border border-amber-200">
-                    <span className="text-[10px] text-amber-700 block font-bold">번역/검수 대기</span>
+                    <span className="text-[11px] text-amber-700 block font-bold">번역/검수 대기</span>
                     <strong className="text-lg font-black text-amber-700">21</strong>
                   </div>
                   <div className="p-3 rounded-xl bg-primary-50/60 border border-primary-200">
-                    <span className="text-[10px] text-primary-700 block font-bold">병원 검토 중</span>
+                    <span className="text-[11px] text-primary-700 block font-bold">병원 검토 중</span>
                     <strong className="text-lg font-black text-primary-700">16</strong>
                   </div>
                 </div>
@@ -119,15 +119,15 @@ export const HomePage: React.FC = () => {
                     <span className="text-xs font-bold text-slate-900">
                       FP-2026-000128 · Nguyen Van Minh (베트남)
                     </span>
-                    <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                    <span className="text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
                       검수 필요
                     </span>
                   </div>
 
                   <div className="text-[11px] text-slate-600 bg-white p-2.5 rounded-lg border border-slate-200 space-y-1">
-                    <div className="text-slate-400 font-mono text-[10px]">원문 (Vietnamese):</div>
+                    <div className="text-slate-400 font-mono text-[11px]">원문 (Vietnamese):</div>
                     <div className="font-medium text-slate-800">"Tôi bị đau đầu gối phải kéo dài 6 tháng nay..."</div>
-                    <div className="text-primary-600 font-mono text-[10px] pt-1 border-t border-slate-100">
+                    <div className="text-primary-600 font-mono text-[11px] pt-1 border-t border-slate-100">
                       Google 자동번역 (Korean):
                     </div>
                     <div className="font-semibold text-slate-900">"우측 무릎 통증 6개월 지속. ACL 파열 의증..."</div>
@@ -145,7 +145,7 @@ export const HomePage: React.FC = () => {
                     <Database className="w-4 h-4 text-primary-400" />
                     <span>글로벌 35개국 120,000+ 병원 DB 연동</span>
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-400">정부 DB 검증됨</span>
+                  <span className="text-[11px] font-bold text-emerald-400">정부 DB 검증됨</span>
                 </div>
               </div>
             </div>

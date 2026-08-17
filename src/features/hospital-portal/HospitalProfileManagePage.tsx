@@ -22,6 +22,7 @@ import {
 import { Button } from '../../components/common/Button';
 import { StatusBadge, VisibilityBadge } from '../../components/common/Badge';
 import { Modal } from '../../components/common/Modal';
+import { Tabs } from '../../components/common/Tabs';
 
 export const HospitalProfileManagePage: React.FC = () => {
   const { currentHospital, currentManager, navigate, refreshData } = useAuth();
@@ -111,7 +112,7 @@ export const HospitalProfileManagePage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Header with Change Request Policy Notice */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
@@ -151,7 +152,7 @@ export const HospitalProfileManagePage: React.FC = () => {
 
       {/* Edit Mode Warning Banner */}
       {isEditMode && (
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 flex items-start gap-3 animate-in fade-in">
+        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 flex items-start gap-3 animate-fade-in">
           <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
           <div className="text-xs space-y-1">
             <strong className="block font-bold">변경 승인 프로세스 안내 (Zero Direct Overwrite)</strong>
@@ -165,28 +166,17 @@ export const HospitalProfileManagePage: React.FC = () => {
 
       {/* Tabs */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
-        <div className="flex border-b border-slate-200 overflow-x-auto bg-slate-50/50">
-          {[
+        <Tabs
+          value={activeTab}
+          onChange={(key) => setActiveTab(key as typeof activeTab)}
+          items={[
             { key: 'basic', label: '기본정보', icon: <Building className="w-4 h-4" /> },
             { key: 'medical', label: '의료서비스 및 병상', icon: <Activity className="w-4 h-4" /> },
             { key: 'international', label: '국제진료 인프라', icon: <Globe2 className="w-4 h-4" /> },
             { key: 'cert', label: '인증 및 인허가', icon: <ShieldCheck className="w-4 h-4" /> },
             { key: 'visibility', label: '공개범위 설정', icon: <Eye className="w-4 h-4" /> },
-          ].map((tab) => (
-            <button
-              key={tab.key}
-              onClick={() => setActiveTab(tab.key as any)}
-              className={`px-5 py-3.5 text-xs font-bold flex items-center gap-2 border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
-                activeTab === tab.key
-                  ? 'border-primary-500 text-primary-600 bg-white'
-                  : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/50'
-              }`}
-            >
-              {tab.icon}
-              {tab.label}
-            </button>
-          ))}
-        </div>
+          ]}
+        />
 
         {/* Tab Contents */}
         <div className="p-6 sm:p-8">
@@ -338,19 +328,19 @@ export const HospitalProfileManagePage: React.FC = () => {
                 <label className="block text-xs font-bold text-slate-500 mb-2">주요 의료 인프라 및 진단장비</label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                    <span className="text-slate-400 block text-[10px]">ICU (중환자실)</span>
+                    <span className="text-slate-400 block text-[11px]">ICU (중환자실)</span>
                     <strong className="text-emerald-700">보유 (운영 중)</strong>
                   </div>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                    <span className="text-slate-400 block text-[10px]">응급의료센터 (ER)</span>
+                    <span className="text-slate-400 block text-[11px]">응급의료센터 (ER)</span>
                     <strong className="text-emerald-700">보유 (권역응급의료센터)</strong>
                   </div>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                    <span className="text-slate-400 block text-[10px]">수술실 (Operating Rooms)</span>
+                    <span className="text-slate-400 block text-[11px]">수술실 (Operating Rooms)</span>
                     <strong className="text-slate-900">{hospital.facilities.operatingRoomCount || 42}실</strong>
                   </div>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                    <span className="text-slate-400 block text-[10px]">MRI / CT / PET</span>
+                    <span className="text-slate-400 block text-[11px]">MRI / CT / PET</span>
                     <strong className="text-emerald-700">전체 보유</strong>
                   </div>
                 </div>
@@ -363,11 +353,11 @@ export const HospitalProfileManagePage: React.FC = () => {
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-4 rounded-xl border border-slate-200 bg-slate-50">
-                  <span className="text-slate-400 text-[10px] block">국제진료센터 (Center)</span>
+                  <span className="text-slate-400 text-[11px] block">국제진료센터 (Center)</span>
                   <strong className="text-slate-900 text-sm">전용 국제진료센터 운영</strong>
                 </div>
                 <div className="p-4 rounded-xl border border-slate-200 bg-slate-50">
-                  <span className="text-slate-400 text-[10px] block">해외보험 직불 결제 (Insurance)</span>
+                  <span className="text-slate-400 text-[11px] block">해외보험 직불 결제 (Insurance)</span>
                   <strong className="text-slate-900 text-sm">글로벌 20개 보험사 직불 연계</strong>
                 </div>
               </div>
@@ -393,11 +383,11 @@ export const HospitalProfileManagePage: React.FC = () => {
             <div className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl border border-slate-200 bg-slate-50">
-                  <span className="text-slate-400 block text-[10px]">정부 의료기관 등록번호</span>
+                  <span className="text-slate-400 block text-[11px]">정부 의료기관 등록번호</span>
                   <strong className="text-slate-900 font-mono text-sm">{hospital.certifications.govRegistrationNumber}</strong>
                 </div>
                 <div className="p-4 rounded-xl border border-slate-200 bg-slate-50">
-                  <span className="text-slate-400 block text-[10px]">의료기관 개설허가증 번호</span>
+                  <span className="text-slate-400 block text-[11px]">의료기관 개설허가증 번호</span>
                   <strong className="text-slate-900 font-mono text-sm">{hospital.certifications.licenseNumber}</strong>
                 </div>
               </div>

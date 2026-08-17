@@ -127,7 +127,7 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
 
         <div className="flex items-center gap-2">
           {getStatusBadge(currentStatus)}
-          <span className="text-[10px] font-bold text-slate-400 bg-white px-2 py-0.5 rounded border border-slate-200">
+          <span className="text-[11px] font-bold text-slate-400 bg-white px-2 py-0.5 rounded border border-slate-200">
             Google Cloud Translation
           </span>
         </div>
@@ -149,7 +149,7 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
         {/* Divider */}
         <div className="relative flex py-1 items-center">
           <div className="flex-grow border-t border-slate-200"></div>
-          <span className="flex-shrink mx-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider bg-white px-2">
+          <span className="flex-shrink mx-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider bg-white px-2">
             다국어 자동번역 (Translation)
           </span>
           <div className="flex-grow border-t border-slate-200"></div>
@@ -166,7 +166,7 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
               번역본 (Translated) · {translatedLanguage}
             </span>
             {currentStatus === 'REVIEWED' && (
-              <span className="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
+              <span className="text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
                 <Check className="w-3 h-3" /> 인력 검증 완료
               </span>
             )}

@@ -17,15 +17,29 @@ interface StepperProps {
 }
 
 export const Stepper: React.FC<StepperProps> = ({ steps, currentStep, onStepClick }) => {
+  const currentLabel = (() => {
+    const step = steps[currentStep - 1];
+    if (!step) return '';
+    return typeof step === 'string' ? step : step.label || step.title || `Step ${currentStep}`;
+  })();
+
   return (
     <div className="w-full py-4">
-      <div className="flex items-center justify-between relative">
-        {/* Connecting Background Line */}
-        <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-slate-200 -translate-y-1/2 z-0" />
+      {/* Small screens can't fit seven labels side by side — name only the current step */}
+      <div className="sm:hidden mb-3 flex items-baseline justify-between">
+        <span className="text-sm font-bold text-primary-700">{currentLabel}</span>
+        <span className="text-[11px] font-semibold text-slate-400 tabular-nums">
+          {currentStep} / {steps.length}
+        </span>
+      </div>
+
+      <div className="flex items-start justify-between relative">
+        {/* Connecting Background Line — pinned to the circle row, not the label block */}
+        <div className="absolute top-4 left-0 right-0 h-0.5 bg-slate-200 -translate-y-1/2 z-0" />
 
         {/* Progress Line */}
         <div
-          className="absolute top-1/2 left-0 h-0.5 bg-primary-500 -translate-y-1/2 z-0 transition-all duration-300"
+          className="absolute top-4 left-0 h-0.5 bg-primary-500 -translate-y-1/2 z-0 transition-all duration-300"
           style={{
             width: `${((currentStep - 1) / (steps.length - 1)) * 100}%`,
           }}
@@ -56,7 +70,7 @@ export const Stepper: React.FC<StepperProps> = ({ steps, currentStep, onStepClic
               </div>
 
               <span
-                className={`mt-2 text-[11px] font-semibold text-center whitespace-nowrap transition-colors ${
+                className={`hidden sm:block mt-2 text-[11px] font-semibold text-center whitespace-nowrap transition-colors ${
                   isCurrent
                     ? 'text-primary-700 font-bold'
                     : isCompleted

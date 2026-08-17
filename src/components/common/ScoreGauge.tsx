@@ -33,7 +33,7 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
       <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg border text-xs font-bold bg-white border-slate-200 shadow-2xs">
         <ShieldCheck className="w-3.5 h-3.5 text-primary-500" />
         <span>{score}</span>
-        <span className="text-[10px] text-slate-400 font-normal">/100</span>
+        <span className="text-[11px] text-slate-400 font-normal">/100</span>
       </div>
     );
   }
@@ -43,7 +43,7 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
       <div className="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-white border border-slate-200">
         <div className={`relative flex flex-col items-center justify-center w-20 h-20 rounded-2xl border-2 font-bold shadow-xs ${getScoreColor(score)}`}>
           <span className="text-2xl font-extrabold tracking-tight">{score}</span>
-          <span className="text-[10px] uppercase font-semibold text-slate-500">Score</span>
+          <span className="text-[11px] uppercase font-semibold text-slate-500">Score</span>
         </div>
         <div>
           <div className="flex items-center gap-2">
@@ -63,7 +63,7 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
       <div className={`flex items-center gap-1 px-2.5 py-1 rounded-xl border text-xs font-bold ${getScoreColor(score)}`}>
         <ShieldCheck className="w-4 h-4" />
         <span>{score}</span>
-        <span className="text-[10px] opacity-70">/100</span>
+        <span className="text-[11px] opacity-70">/100</span>
       </div>
       {showLabel && (
         <span className="text-xs font-medium text-slate-500">

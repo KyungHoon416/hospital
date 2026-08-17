@@ -94,7 +94,7 @@ export const HospitalDashboardPage: React.FC = () => {
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             공식 인증 완료
           </div>
-          <div className="text-[10px] text-slate-400">정부 DB 검증됨</div>
+          <div className="text-[11px] text-slate-400">정부 DB 검증됨</div>
         </div>
 
         {/* Profile Completeness */}
@@ -105,7 +105,7 @@ export const HospitalDashboardPage: React.FC = () => {
           <div className="text-xl font-black text-slate-900">
             {hospital.dataCompleteness}%
           </div>
-          <div className="text-[10px] text-emerald-600 font-medium">+12% 전월 대비</div>
+          <div className="text-[11px] text-emerald-600 font-medium">+12% 전월 대비</div>
         </div>
 
         {/* Verification Score */}
@@ -116,7 +116,7 @@ export const HospitalDashboardPage: React.FC = () => {
           <div className="text-xl font-black text-primary-600">
             {hospital.verificationScore} <span className="text-xs text-slate-400 font-normal">/100</span>
           </div>
-          <div className="text-[10px] text-primary-600 font-medium">Top Tier A 등급</div>
+          <div className="text-[11px] text-primary-600 font-medium">Top Tier A 등급</div>
         </div>
 
         {/* Profile Views */}
@@ -127,7 +127,7 @@ export const HospitalDashboardPage: React.FC = () => {
           <div className="text-xl font-black text-slate-900">
             1,480
           </div>
-          <div className="text-[10px] text-slate-400">기업 고객 조회수</div>
+          <div className="text-[11px] text-slate-400">기업 고객 조회수</div>
         </div>
 
         {/* Dataset Saves */}
@@ -138,7 +138,7 @@ export const HospitalDashboardPage: React.FC = () => {
           <div className="text-xl font-black text-slate-900">
             86건
           </div>
-          <div className="text-[10px] text-slate-400">기업 Dataset 저장됨</div>
+          <div className="text-[11px] text-slate-400">기업 Dataset 저장됨</div>
         </div>
 
         {/* Last Updated */}
@@ -149,7 +149,7 @@ export const HospitalDashboardPage: React.FC = () => {
           <div className="text-sm font-bold text-slate-800">
             {hospital.lastUpdatedAt || '2026.08'}
           </div>
-          <div className="text-[10px] text-slate-400">관리자 최종 승인</div>
+          <div className="text-[11px] text-slate-400">관리자 최종 승인</div>
         </div>
       </div>
 

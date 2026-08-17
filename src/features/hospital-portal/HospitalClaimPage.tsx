@@ -73,7 +73,7 @@ export const HospitalClaimPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-12 space-y-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <span className="text-xs font-bold text-primary-600 uppercase tracking-wider">
@@ -228,7 +228,7 @@ export const HospitalClaimPage: React.FC = () => {
                   placeholder="manager@hospital-domain.org"
                   className="w-full text-sm px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500 font-medium"
                 />
-                <span className="text-[10px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-slate-400 mt-1 block">
                   * 병원 공식 도메인 계정으로 신청 시 우선 심사됩니다.
                 </span>
               </div>
@@ -257,7 +257,7 @@ export const HospitalClaimPage: React.FC = () => {
                   <FileText className="w-5 h-5 text-primary-500" />
                   <div>
                     <div className="text-xs font-bold text-slate-900">{proofFile}</div>
-                    <div className="text-[10px] text-slate-500">2.8 MB • PDF</div>
+                    <div className="text-[11px] text-slate-500">2.8 MB • PDF</div>
                   </div>
                 </div>
                 <span className="text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-semibold">

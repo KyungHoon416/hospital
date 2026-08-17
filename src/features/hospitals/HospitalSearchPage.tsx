@@ -23,7 +23,8 @@ import {
   Lock
 } from 'lucide-react';
 import { Button } from '../../components/common/Button';
-import { StatusBadge, ScoreGauge, SourceTierBadge } from '../../components/common/Badge';
+import { Modal } from '../../components/common/Modal';
+import { StatusBadge, ScoreGauge } from '../../components/common/Badge';
 
 export const HospitalSearchPage: React.FC = () => {
   const { navigate, selectedPatientId } = useAuth();
@@ -90,10 +91,26 @@ export const HospitalSearchPage: React.FC = () => {
         </div>
       </div>
 
+      {/* Search box leads the page — it is the primary way into these results */}
+      <div className="relative">
+        <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <label htmlFor="hospital-search" className="sr-only">
+          병원 검색
+        </label>
+        <input
+          id="hospital-search"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="병원명 (국문/영문), 도시, 주소 검색..."
+          className="field pl-11 py-3 rounded-2xl shadow-card"
+        />
+      </div>
+
       {/* Main Grid: Left Faceted Filter, Right Results */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Left Filter Drawer */}
-        <div className="space-y-6">
+        <div className="lg:sticky lg:top-[7.5rem] lg:self-start">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-card p-6 space-y-5">
             <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
               <Filter className="w-4 h-4 text-primary-500" />
@@ -106,7 +123,7 @@ export const HospitalSearchPage: React.FC = () => {
               <select
                 value={countryFilter}
                 onChange={(e) => setCountryFilter(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"
+                className="field py-2 text-xs font-medium"
               >
                 <option value="all">전체 국가</option>
                 <option value="대한민국">대한민국 (Korea)</option>
@@ -122,7 +139,7 @@ export const HospitalSearchPage: React.FC = () => {
               <select
                 value={specialtyFilter}
                 onChange={(e) => setSpecialtyFilter(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"
+                className="field py-2 text-xs font-medium"
               >
                 <option value="all">전체 진료과</option>
                 <option value="Oncology">Oncology (종양내과)</option>
@@ -176,19 +193,7 @@ export const HospitalSearchPage: React.FC = () => {
         </div>
 
         {/* Right Hospital Cards List */}
-        <div className="lg:col-span-3 space-y-4">
-          {/* Search Box */}
-          <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="병원명 (국문/영문), 도시, 주소 검색..."
-              className="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-xs shadow-card focus:outline-none focus:ring-2 focus:ring-primary-500"
-            />
-          </div>
-
+        <div className="lg:col-span-3">
           <div className="space-y-4">
             {filtered.map((hospital) => (
               <div
@@ -216,17 +221,17 @@ export const HospitalSearchPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400 block uppercase">병상수</span>
+                    <span className="text-[11px] font-bold text-slate-400 block uppercase">병상수</span>
                     <strong className="text-slate-900">{hospital.beds.toLocaleString()}병상</strong>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400 block uppercase">국제진료 지원 언어</span>
+                    <span className="text-[11px] font-bold text-slate-400 block uppercase">국제진료 지원 언어</span>
                     <strong className="text-slate-900 truncate block">
                       {hospital.internationalCare.supportedLanguages.join(', ')}
                     </strong>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400 block uppercase">인허가 / JCI</span>
+                    <span className="text-[11px] font-bold text-slate-400 block uppercase">인허가 / JCI</span>
                     <strong className="text-slate-900">
                       {hospital.certifications.jci ? 'JCI 인증 획득' : '정부 공인 의료기관'}
                     </strong>
@@ -271,42 +276,46 @@ export const HospitalSearchPage: React.FC = () => {
       </div>
 
       {/* Modal: Map Hospital to Patient Case */}
-      {selectedHospitalForModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="bg-white rounded-3xl p-6 max-w-lg w-full space-y-4">
-            <h3 className="text-base font-bold text-slate-900">
-              후보 의료기관으로 매핑할 환자 Case 선택
-            </h3>
-            <p className="text-xs text-slate-500">
-              선택한 의료기관: <strong>{selectedHospitalForModal.name}</strong> ({selectedHospitalForModal.englishName})
-            </p>
+      <Modal
+        isOpen={!!selectedHospitalForModal}
+        onClose={() => setSelectedHospitalForModal(null)}
+        title="후보 의료기관으로 매핑할 환자 Case 선택"
+        maxWidth="lg"
+        footer={
+          <Button variant="outline" size="md" onClick={() => setSelectedHospitalForModal(null)}>
+            닫기
+          </Button>
+        }
+      >
+        <p className="text-xs text-slate-500 mb-4">
+          선택한 의료기관: <strong className="text-slate-800">{selectedHospitalForModal?.name}</strong>{' '}
+          ({selectedHospitalForModal?.englishName})
+        </p>
 
-            <div className="space-y-2 max-h-60 overflow-y-auto">
-              {patients.map((p) => (
-                <div
-                  key={p.id}
-                  onClick={() => handleAddToCandidate(selectedHospitalForModal, p.id)}
-                  className="p-3.5 rounded-xl border border-slate-200 hover:bg-primary-50 hover:border-primary-300 transition-all cursor-pointer flex items-center justify-between text-xs"
-                >
-                  <div>
-                    <strong className="text-slate-900 font-bold block">{p.name} ({p.patientCode})</strong>
-                    <span className="text-slate-500 text-[11px]">{p.nationality} · {p.primaryLanguage}</span>
-                  </div>
-                  <Button variant="primary" size="sm">
-                    매핑
-                  </Button>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex justify-end pt-2">
-              <Button variant="outline" size="sm" onClick={() => setSelectedHospitalForModal(null)}>
-                닫기
-              </Button>
-            </div>
-          </div>
+        <div className="space-y-2">
+          {patients.map((p) => (
+            <button
+              key={p.id}
+              onClick={() =>
+                selectedHospitalForModal && handleAddToCandidate(selectedHospitalForModal, p.id)
+              }
+              className="w-full p-3.5 rounded-xl border border-slate-200 hover:bg-primary-50 hover:border-primary-300 transition-colors flex items-center justify-between gap-3 text-xs text-left"
+            >
+              <div>
+                <strong className="text-slate-900 font-bold block">
+                  {p.name} ({p.patientCode})
+                </strong>
+                <span className="text-slate-500 text-[11px]">
+                  {p.nationality} · {p.primaryLanguage}
+                </span>
+              </div>
+              <span className="flex-shrink-0 px-3 h-8 inline-flex items-center rounded-xl bg-primary-500 text-white font-semibold">
+                매핑
+              </span>
+            </button>
+          ))}
         </div>
-      )}
+      </Modal>
     </div>
   );
 };

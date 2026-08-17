@@ -32,10 +32,28 @@ import {
   Shield
 } from 'lucide-react';
 import { Button } from '../../components/common/Button';
-import { PatientCaseStatusBadge, TranslationStatusBadge, LanguageBadge } from '../../components/common/Badge';
+import {
+  PatientCaseStatusBadge,
+  TranslationStatusBadge,
+  LanguageBadge,
+  PATIENT_CASE_STATUS_META,
+} from '../../components/common/Badge';
+import { Tabs } from '../../components/common/Tabs';
+import { Modal } from '../../components/common/Modal';
 import { TranslationCard } from '../../components/translation/TranslationCard';
 import { MaskedField } from '../../components/common/MaskedField';
 import { storage } from '../../services/storage';
+
+const CASE_STATUS_ORDER: PatientCaseStatus[] = [
+  'REGISTERED',
+  'DOCUMENT_REQUIRED',
+  'TRANSLATING',
+  'REVIEWING',
+  'HOSPITAL_REVIEW',
+  'ADDITIONAL_DOCUMENT_REQUIRED',
+  'IN_PROGRESS',
+  'COMPLETED',
+];
 
 export const PatientDetailPage: React.FC = () => {
   const { selectedPatientId, navigate } = useAuth();
@@ -58,7 +76,7 @@ export const PatientDetailPage: React.FC = () => {
 
   if (!patient) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-16 text-center space-y-4">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center space-y-4">
         <h2 className="text-xl font-bold text-slate-800">환자 정보를 찾을 수 없습니다.</h2>
         <Button variant="primary" onClick={() => navigate('patient-list')}>
           환자 목록으로 돌아가기
@@ -69,7 +87,11 @@ export const PatientDetailPage: React.FC = () => {
 
   const handleStatusChange = (newStatus: PatientCaseStatus) => {
     patientService.updatePatientStatus(patient.id, newStatus);
-    showToast('진행상태 변경', `환자 케이스 상태가 [${newStatus}]로 업데이트되었습니다.`, 'success');
+    showToast(
+      '진행상태 변경',
+      `환자 케이스 상태가 [${PATIENT_CASE_STATUS_META[newStatus]?.label || newStatus}]로 업데이트되었습니다.`,
+      'success'
+    );
   };
 
   const handleAddCandidateHospital = (hospitalId: string) => {
@@ -106,19 +128,20 @@ export const PatientDetailPage: React.FC = () => {
         </button>
 
         <div className="flex items-center gap-2">
+          <label htmlFor="case-status" className="text-xs font-semibold text-slate-500">
+            진행 상태
+          </label>
           <select
+            id="case-status"
             value={patient.status}
             onChange={(e) => handleStatusChange(e.target.value as PatientCaseStatus)}
-            className="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 shadow-xs focus:ring-2 focus:ring-primary-500"
+            className="field w-auto py-2 text-xs font-bold"
           >
-            <option value="REGISTERED">신규 등록 (REGISTERED)</option>
-            <option value="DOCUMENT_REQUIRED">자료 제출 대기 (DOCUMENT_REQUIRED)</option>
-            <option value="TRANSLATING">번역 중 (TRANSLATING)</option>
-            <option value="REVIEWING">담당자 검수 중 (REVIEWING)</option>
-            <option value="HOSPITAL_REVIEW">병원 검토 중 (HOSPITAL_REVIEW)</option>
-            <option value="ADDITIONAL_DOCUMENT_REQUIRED">추가자료 요청 (ADDITIONAL_REQ)</option>
-            <option value="IN_PROGRESS">진료 진행 중 (IN_PROGRESS)</option>
-            <option value="COMPLETED">케이스 완료 (COMPLETED)</option>
+            {CASE_STATUS_ORDER.map((status) => (
+              <option key={status} value={status}>
+                {PATIENT_CASE_STATUS_META[status].label}
+              </option>
+            ))}
           </select>
         </div>
       </div>
@@ -155,7 +178,7 @@ export const PatientDetailPage: React.FC = () => {
 
           {/* Sensitive Passport Masked Field */}
           <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-1.5 text-left md:text-right">
-            <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-slate-400 block uppercase tracking-wider">
               보안 식별자 (여권번호)
             </span>
             <MaskedField
@@ -170,7 +193,9 @@ export const PatientDetailPage: React.FC = () => {
         <div className="space-y-2">
           <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-wider">
             <span>케이스 진행 단계 (Case Workflow)</span>
-            <span className="text-primary-600 font-semibold">현재: {patient.status}</span>
+            <span className="text-primary-600 font-semibold">
+              현재: {PATIENT_CASE_STATUS_META[patient.status]?.label || patient.status}
+            </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
@@ -185,7 +210,7 @@ export const PatientDetailPage: React.FC = () => {
                       : 'bg-slate-50 text-slate-600 border-slate-200'
                   }`}
                 >
-                  <div className="text-[10px] opacity-70">Step {idx + 1}</div>
+                  <div className="text-[11px] opacity-70">Step {idx + 1}</div>
                   <div className="truncate">{step.label}</div>
                 </div>
               );
@@ -195,30 +220,25 @@ export const PatientDetailPage: React.FC = () => {
       </div>
 
       {/* 8-TAB NAVIGATION */}
-      <div className="border-b border-slate-200 flex flex-wrap gap-1">
-        {[
-          { key: 'overview', label: '개요 (Overview)' },
-          { key: 'medical', label: '의료정보 & 다국어번역' },
-          { key: 'documents', label: `의료자료 (${documents.length})` },
-          { key: 'translations', label: `번역이력 (${allTranslations.length})` },
-          { key: 'hospitals', label: `후보의료기관 (${medicalCase?.candidateHospitalIds.length || 0})` },
+      <Tabs
+        variant="plain"
+        value={activeTab}
+        onChange={(key) => setActiveTab(key as typeof activeTab)}
+        items={[
+          { key: 'overview', label: '개요' },
+          { key: 'medical', label: '의료정보 & 번역' },
+          { key: 'documents', label: '의료자료', count: documents.length },
+          { key: 'translations', label: '번역이력', count: allTranslations.length },
+          {
+            key: 'hospitals',
+            label: '후보의료기관',
+            count: medicalCase?.candidateHospitalIds.length || 0,
+          },
           { key: 'timeline', label: '타임라인' },
-          { key: 'consent', label: `법적동의서 (${consents.length})` },
-          { key: 'audit', label: `감사로그 (${auditLogs.length})` },
-        ].map((tab) => (
-          <button
-            key={tab.key}
-            onClick={() => setActiveTab(tab.key as any)}
-            className={`px-4 py-3 text-xs font-bold transition-all border-b-2 cursor-pointer ${
-              activeTab === tab.key
-                ? 'border-primary-500 text-primary-600 bg-primary-50/50 rounded-t-xl'
-                : 'border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-50'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+          { key: 'consent', label: '법적동의서', count: consents.length },
+          { key: 'audit', label: '감사로그', count: auditLogs.length, countTone: 'slate' },
+        ]}
+      />
 
       {/* ================= TAB 1: OVERVIEW ================= */}
       {activeTab === 'overview' && (
@@ -272,7 +292,7 @@ export const PatientDetailPage: React.FC = () => {
                 <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
                   <Mail className="w-4 h-4 text-slate-400" />
                   <div>
-                    <span className="text-slate-400 block text-[10px]">이메일</span>
+                    <span className="text-slate-400 block text-[11px]">이메일</span>
                     <strong className="text-slate-800">{patient.email}</strong>
                   </div>
                 </div>
@@ -280,7 +300,7 @@ export const PatientDetailPage: React.FC = () => {
                 <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
                   <Phone className="w-4 h-4 text-slate-400" />
                   <div>
-                    <span className="text-slate-400 block text-[10px]">전화번호 / WhatsApp</span>
+                    <span className="text-slate-400 block text-[11px]">전화번호 / WhatsApp</span>
                     <strong className="text-slate-800 font-mono">{patient.phone}</strong>
                   </div>
                 </div>
@@ -288,7 +308,7 @@ export const PatientDetailPage: React.FC = () => {
                 <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
                   <Globe className="w-4 h-4 text-slate-400" />
                   <div>
-                    <span className="text-slate-400 block text-[10px]">선호 소통 수단</span>
+                    <span className="text-slate-400 block text-[11px]">선호 소통 수단</span>
                     <strong className="text-slate-800">{patient.preferredContactMethod}</strong>
                   </div>
                 </div>
@@ -339,7 +359,13 @@ export const PatientDetailPage: React.FC = () => {
               variant="primary"
               size="sm"
               leftIcon={<Plus className="w-3.5 h-3.5" />}
-              onClick={() => alert('의료자료 업로드 모달')}
+              onClick={() =>
+                showToast(
+                  '자료 업로드',
+                  '의료자료 업로드 화면은 데모 환경에서 제공되지 않습니다.',
+                  'info'
+                )
+              }
             >
               자료 추가 업로드
             </Button>
@@ -355,7 +381,7 @@ export const PatientDetailPage: React.FC = () => {
                     </div>
                     <div>
                       <h4 className="text-xs font-bold text-slate-900">{doc.fileName}</h4>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-[11px] text-slate-400">
                         {doc.documentType} · {doc.fileSize} · {doc.uploadedAt}
                       </span>
                     </div>
@@ -365,20 +391,26 @@ export const PatientDetailPage: React.FC = () => {
 
                 {doc.translatedText && (
                   <div className="p-3 bg-white rounded-xl border border-slate-200 text-xs text-slate-800 space-y-1">
-                    <span className="text-[10px] font-bold text-slate-400">번역 요약:</span>
+                    <span className="text-[11px] font-bold text-slate-400">번역 요약:</span>
                     <p className="font-medium leading-relaxed">{doc.translatedText}</p>
                   </div>
                 )}
 
                 <div className="flex items-center justify-between pt-2 border-t border-slate-200 text-xs">
-                  <span className="text-[10px] text-slate-500 font-mono">
+                  <span className="text-[11px] text-slate-500 font-mono">
                     접근권한: {doc.accessLevel}
                   </span>
                   <div className="flex items-center gap-2">
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => alert('안전 서명된 URL을 통해 파일 원본을 다운로드합니다.')}
+                      onClick={() =>
+                        showToast(
+                          '다운로드 시작',
+                          '안전 서명된 URL을 통해 파일 원본을 다운로드합니다.',
+                          'success'
+                        )
+                      }
                       leftIcon={<Download className="w-3 h-3" />}
                     >
                       다운로드
@@ -416,11 +448,11 @@ export const PatientDetailPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                   <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase">원문 (Original)</span>
+                    <span className="text-[11px] font-bold text-slate-400 uppercase">원문 (Original)</span>
                     <p className="text-slate-800">{tr.originalText}</p>
                   </div>
                   <div className="p-3 bg-emerald-50/50 rounded-xl border border-emerald-200 space-y-1">
-                    <span className="text-[10px] font-bold text-emerald-700 uppercase">번역본 (Translated)</span>
+                    <span className="text-[11px] font-bold text-emerald-700 uppercase">번역본 (Translated)</span>
                     <p className="text-slate-900 font-semibold">{tr.translatedText}</p>
                   </div>
                 </div>
@@ -481,7 +513,7 @@ export const PatientDetailPage: React.FC = () => {
                     </div>
 
                     <div className="p-3 bg-white rounded-xl border border-slate-200 text-xs">
-                      <span className="text-[10px] font-bold text-slate-400 block">내부 검토 메모:</span>
+                      <span className="text-[11px] font-bold text-slate-400 block">내부 검토 메모:</span>
                       <p className="text-slate-800 font-medium">{note || '상세 진료 일정 및 소견서 회신 대기'}</p>
                     </div>
                   </div>
@@ -531,7 +563,7 @@ export const PatientDetailPage: React.FC = () => {
               <div key={c.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between text-xs">
                 <div>
                   <div className="font-bold text-slate-900">{c.consentTitle}</div>
-                  <div className="text-[10px] text-slate-400 font-mono">
+                  <div className="text-[11px] text-slate-400 font-mono">
                     버전: {c.consentVersion} · 동의일시: {c.acceptedAt || '미동의'} · IP: {c.ipAddress || '113.161.72.10'}
                   </div>
                 </div>
@@ -561,7 +593,7 @@ export const PatientDetailPage: React.FC = () => {
               <div key={log.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between font-mono">
                 <div>
                   <div className="font-bold text-slate-900">[{log.action}] {log.details}</div>
-                  <div className="text-[10px] text-slate-400">
+                  <div className="text-[11px] text-slate-400">
                     작업자: {log.actorName} ({log.actorRole}) · IP: {log.ipAddress}
                   </div>
                 </div>
@@ -573,33 +605,37 @@ export const PatientDetailPage: React.FC = () => {
       )}
 
       {/* Modal: Add Candidate Hospital */}
-      {showAddHospitalModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="bg-white rounded-3xl p-6 max-w-lg w-full space-y-4">
-            <h3 className="text-base font-bold text-slate-900">후보 의료기관 선택</h3>
-            <div className="space-y-2 max-h-60 overflow-y-auto">
-              {allHospitals.map((h) => (
-                <div
-                  key={h.id}
-                  onClick={() => handleAddCandidateHospital(h.id)}
-                  className="p-3 rounded-xl border border-slate-200 hover:bg-primary-50 hover:border-primary-300 transition-all cursor-pointer flex items-center justify-between text-xs"
-                >
-                  <div>
-                    <strong className="text-slate-900 font-bold block">{h.name}</strong>
-                    <span className="text-slate-500 text-[11px]">{h.city}, {h.country} ({h.hospitalType})</span>
-                  </div>
-                  <Button variant="outline" size="sm">선택</Button>
-                </div>
-              ))}
-            </div>
-            <div className="flex justify-end pt-2">
-              <Button variant="outline" size="sm" onClick={() => setShowAddHospitalModal(false)}>
-                닫기
-              </Button>
-            </div>
-          </div>
+      <Modal
+        isOpen={showAddHospitalModal}
+        onClose={() => setShowAddHospitalModal(false)}
+        title="후보 의료기관 선택"
+        maxWidth="lg"
+        footer={
+          <Button variant="outline" size="md" onClick={() => setShowAddHospitalModal(false)}>
+            닫기
+          </Button>
+        }
+      >
+        <div className="space-y-2">
+          {allHospitals.map((h) => (
+            <button
+              key={h.id}
+              onClick={() => handleAddCandidateHospital(h.id)}
+              className="w-full p-3.5 rounded-xl border border-slate-200 hover:bg-primary-50 hover:border-primary-300 transition-colors flex items-center justify-between gap-3 text-xs text-left"
+            >
+              <div className="min-w-0">
+                <strong className="text-slate-900 font-bold block truncate">{h.name}</strong>
+                <span className="text-slate-500 text-[11px]">
+                  {h.city}, {h.country} ({h.hospitalType})
+                </span>
+              </div>
+              <span className="flex-shrink-0 px-3 h-8 inline-flex items-center rounded-xl border border-slate-300 bg-white font-semibold text-slate-700">
+                선택
+              </span>
+            </button>
+          ))}
         </div>
-      )}
+      </Modal>
     </div>
   );
 };
